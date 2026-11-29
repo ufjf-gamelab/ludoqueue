@@ -1,17 +1,65 @@
 import { useRef, useEffect, useState } from "react";
 import "./FluxBoard.css";
 import { useGame } from "../Provider";
+import type { GameStatus } from "../GameTypes";
 import Tile from "../entities/Tile";
+import EntityPreview from "../entities/EntityPreview";
 import MovingGoodsLayer from "../MovingGoods/MovingGoodsLayer";
+
+const placementStatuses = new Set<GameStatus>([
+  "stock",
+  "source",
+  "consumer",
+  "transport",
+  "splitter",
+  "merger",
+  "exchanger",
+]);
 
 export default function FluxBoard() {
   const CELL_WIDTH = 75;
-  const boardRef = useRef(null);
+  const boardRef = useRef<HTMLDivElement>(null);
   const { game, dispatch } = useGame()!;
 
   const [numRows, setNumRows] = useState(8);
   const [numCols, setNumCols] = useState(8);
+  const [hoveredCell, setHoveredCell] = useState<{
+    x: number;
+    y: number;
+  } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const getCellAtPosition = (clientX: number, clientY: number) => {
+    const board = boardRef.current;
+    if (!board) return null;
+
+    const rect = board.getBoundingClientRect();
+    const styles = window.getComputedStyle(board);
+    const x = Math.floor(
+      (clientX -
+        rect.left -
+        board.clientLeft -
+        parseFloat(styles.paddingLeft)) /
+        CELL_WIDTH,
+    );
+    const y = Math.floor(
+      (clientY -
+        rect.top -
+        board.clientTop -
+        parseFloat(styles.paddingTop)) /
+        CELL_WIDTH,
+    );
+
+    if (x < 0 || x >= numCols || y < 0 || y >= numRows) {
+      return null;
+    }
+
+    return { x, y };
+  };
+
+  const updateHoveredCell = (clientX: number, clientY: number) => {
+    setHoveredCell(getCellAtPosition(clientX, clientY));
+  };
 
   useEffect(() => {
     const updateSize = () => {
@@ -37,20 +85,16 @@ export default function FluxBoard() {
         ref={boardRef}
         className="game-board"
         tabIndex={0}
+        onMouseMove={(e) => updateHoveredCell(e.clientX, e.clientY)}
+        onMouseLeave={() => setHoveredCell(null)}
         onClick={(e) => {
-          if (boardRef.current === null) return;
-          const grid = boardRef.current as HTMLDivElement;
-          const x = Math.floor(
-            (e.clientX - grid.getBoundingClientRect().x) / CELL_WIDTH,
-          );
-          const y = Math.floor(
-            (e.clientY - grid.getBoundingClientRect().y) / CELL_WIDTH,
-          );
+          const cell = getCellAtPosition(e.clientX, e.clientY);
+          if (!cell) return;
 
           dispatch({
             type: "pointing",
-            x: x + game.offset.x,
-            y: y + game.offset.y,
+            x: cell.x + game.offset.x,
+            y: cell.y + game.offset.y,
           });
         }}
         onKeyDown={(e) => {
@@ -89,6 +133,25 @@ export default function FluxBoard() {
               />
             );
         })}
+        {hoveredCell &&
+          placementStatuses.has(game.status) &&
+          !Array.from(game.entities.values()).some(
+            (entity) =>
+              entity.x === hoveredCell.x + game.offset.x &&
+              entity.y === hoveredCell.y + game.offset.y,
+          ) && (
+            <div
+              className="ghost-tile"
+              style={{
+                gridColumn: hoveredCell.x + 1,
+                gridRow: hoveredCell.y + 1,
+                width: `${CELL_WIDTH}px`,
+                height: `${CELL_WIDTH}px`,
+              }}
+            >
+              <EntityPreview status={game.status} />
+            </div>
+          )}
         <MovingGoodsLayer
           numRows={numRows}
           numCols={numCols}
