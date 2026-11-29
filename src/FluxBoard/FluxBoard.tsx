@@ -149,7 +149,7 @@ export default function FluxBoard() {
                 height: `${CELL_WIDTH}px`,
               }}
             >
-              <EntityPreview status={game.status} />
+              <EntityPreview status={game.status} checkEditorInfo={true} />
             </div>
           )}
         <MovingGoodsLayer

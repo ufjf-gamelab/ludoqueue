@@ -83,7 +83,7 @@ export default function ToolBar({ category }: { category: ToolCategory }) {
               {index + 1}
             </span>
             <span className="tool-sprite-preview" data-status={status}>
-              <EntityPreview status={status} />
+              <EntityPreview status={status} checkEditorInfo={false} />
             </span>
           </button>
         ))}

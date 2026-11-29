@@ -1,5 +1,6 @@
 import { EntityIcons } from "./Icons";
 import type { GameStatus } from "../GameTypes";
+import { useGame } from "../Provider";
 import type {
   EntityConsumerType,
   EntityExchangerType,
@@ -118,22 +119,91 @@ const previewEntities = {
   } satisfies EntityMergerType,
 };
 
-export default function EntityPreview({ status }: { status: GameStatus }) {
+export default function EntityPreview({
+  status,
+  checkEditorInfo,
+}: {
+  status: GameStatus;
+  checkEditorInfo: boolean;
+}) {
+  const { game } = useGame()!;
+  const editor = checkEditorInfo ? game.editor : null;
+
   switch (status) {
-    case "source":
-      return <SourceSprite entity={previewEntities.source} />;
-    case "exchanger":
-      return <ExchangerSprite entity={previewEntities.exchanger} />;
+    case "source": {
+      const entity =
+        editor?.type === "source"
+          ? {
+              ...previewEntities.source,
+              max: editor.max,
+              rate: editor.rate,
+              leavingDirection: editor.leavingDirection,
+              goodType: editor.goodType,
+            }
+          : previewEntities.source;
+      return <SourceSprite entity={entity} />;
+    }
+    case "exchanger": {
+      const entity =
+        editor?.type === "exchanger"
+          ? {
+              ...previewEntities.exchanger,
+              direction: editor.direction,
+              recipe: game.recipe,
+            }
+          : previewEntities.exchanger;
+      return <ExchangerSprite entity={entity} />;
+    }
     case "consumer":
       return <ConsumerSprite />;
-    case "stock":
-      return <StockSprite entity={previewEntities.stock} />;
-    case "transport":
-      return <TransportSprite entity={previewEntities.transport} />;
-    case "splitter":
-      return <SplitterSprite entity={previewEntities.splitter} />;
-    case "merger":
-      return <MergerSprite entity={previewEntities.merger} />;
+    case "stock": {
+      const entity =
+        editor?.type === "stock"
+          ? {
+              ...previewEntities.stock,
+              max: editor.max,
+              direction: editor.direction,
+            }
+          : previewEntities.stock;
+      return <StockSprite entity={entity} />;
+    }
+    case "transport": {
+      const entity =
+        editor?.type === "transporter"
+          ? {
+              ...previewEntities.transport,
+              max: editor.max,
+              rate: editor.rate,
+              entryDirection: editor.entryDirection,
+              leavingDirection: editor.leavingDirection,
+            }
+          : previewEntities.transport;
+      return <TransportSprite entity={entity} />;
+    }
+    case "splitter": {
+      const entity =
+        editor?.type === "splitter"
+          ? {
+              ...previewEntities.splitter,
+              max: editor.max,
+              rate: editor.rate,
+              entryDirection: editor.entryDirection,
+            }
+          : previewEntities.splitter;
+      return <SplitterSprite entity={entity} />;
+    }
+    case "merger": {
+      const entity =
+        editor?.type === "merger"
+          ? {
+              ...previewEntities.merger,
+              max: editor.max,
+              rate: editor.rate,
+              leavingDirection: editor.leavingDirection,
+            }
+          : previewEntities.merger;
+      return <MergerSprite entity={entity} />;
+    }
     case "recipe":
       return EntityIcons.recipe;
     default:
