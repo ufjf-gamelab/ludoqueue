@@ -1,0 +1,95 @@
+.CreditsOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.CreditsModal {
+  width: min(400px, 100%);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: 42px 30px 30px;
+  border: 2px solid #86a9c2;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f7fafc, #eaf2f8);
+  color: #344b5d;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(48, 83, 110, 0.2);
+}
+
+.CreditsModal h1 {
+  margin: 0 0 14px;
+  color: #23445e;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.CreditsSection {
+  margin-top: 12px;
+}
+
+.CreditsSection h2 {
+  margin: 0 0 2px;
+  color: #4683b4;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.CreditsSection p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.CreditsVersion {
+  margin: 12px 0 18px;
+  color: #6a8295;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.CreditsCloseButton {
+  padding: 10px 14px;
+  border: 1px solid #86a9c2;
+  border-radius: 12px;
+  background: #dce9f2;
+  color: #23445e;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.CreditsCloseButton:hover {
+  border-color: #6f97b4;
+  background: #cfdfeb;
+}
+
+.CreditsCloseButton:focus-visible {
+  outline: 2px solid #4683b4;
+  outline-offset: 3px;
+}
+
+@media (max-height: 560px) {
+  .CreditsModal {
+    padding-top: 24px;
+    padding-bottom: 20px;
+  }
+
+  .CreditsSection {
+    margin-top: 8px;
+  }
+
+  .CreditsVersion {
+    margin-bottom: 12px;
+  }
+}
