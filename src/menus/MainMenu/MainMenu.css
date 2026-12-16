@@ -1,0 +1,91 @@
+.MainMenu {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  place-items: center;
+  padding: 24px;
+  background: #172d40;
+}
+
+.MainMenuBackground,
+.MainMenuBackdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.MainMenuBackground {
+  z-index: -2;
+  object-fit: cover;
+  transform: scale(1.2) rotate(5deg);
+}
+
+.MainMenuBackdrop {
+  z-index: -1;
+  background: rgba(8, 20, 32, 0.58);
+}
+
+.MainMenuContent {
+  display: flex;
+  width: min(100%, 380px);
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.MainMenuTitle {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(3rem, 11vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+.MainMenuButtons {
+  display: flex;
+  width: min(100%, 280px);
+  flex-direction: column;
+  gap: 14px;
+}
+
+.MainMenuButtons button {
+  min-height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
+  background: rgba(247, 250, 252, 0.94);
+  color: #23445e;
+  font-size: 1.1rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.MainMenuButtons button:hover {
+  transform: translateY(-2px);
+  border-color: #fff;
+  background: #cfdfeb;
+}
+
+.MainMenuButtons button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .MainMenuButtons button {
+    transition: none;
+  }
+
+  .MainMenuButtons button:hover {
+    transform: none;
+  }
+}
